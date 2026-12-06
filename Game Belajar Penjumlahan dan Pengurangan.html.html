@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Belajar Penjumlahan dan Pengurangan</title>
+<style>
+:root{--wall:#fde9b8;--wall2:#ffd98a;--floor:#c98a4b;--board:#2f6b4f;--frame:#8a5a2b;--chalk:#fffdf5;--ink:#2b2b2b;--card:#fffaf0;--a:#ff7a3d;--b:#3da5ff;--c:#ffc933;--d:#ff6fa5;--ok:#2fbf71;--no:#e8554e;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--wall:#fde9b8;--wall2:#ffd98a;--ink:#2b2b2b}}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;font-family:"Baloo 2","Fredoka","Comic Sans MS","Trebuchet MS",sans-serif;background:var(--wall);color:var(--ink)}
+#room{position:fixed;inset:0;background:linear-gradient(var(--wall) 0 72%,var(--floor) 72%);overflow:hidden}
+.flags{position:absolute;top:0;left:0;right:0;height:34px;background:repeating-linear-gradient(90deg,#ff6fa5 0 36px,#ffc933 36px 72px,#3da5ff 72px 108px,#2fbf71 108px 144px);clip-path:polygon(0 0,100% 0,100% 40%,98% 100%,96% 40%,94% 100%,92% 40%,90% 100%,88% 40%,86% 100%,84% 40%,82% 100%,80% 40%,78% 100%,76% 40%,74% 100%,72% 40%,70% 100%,68% 40%,66% 100%,64% 40%,62% 100%,60% 40%,58% 100%,56% 40%,54% 100%,52% 40%,50% 100%,48% 40%,46% 100%,44% 40%,42% 100%,40% 40%,38% 100%,36% 40%,34% 100%,32% 40%,30% 100%,28% 40%,26% 100%,24% 40%,22% 100%,20% 40%,18% 100%,16% 40%,14% 100%,12% 40%,10% 100%,8% 40%,6% 100%,4% 40%,2% 100%,0 40%);opacity:.9}
+.deco{position:absolute;font-size:clamp(28px,6vw,64px);filter:drop-shadow(0 3px 2px rgba(0,0,0,.18));user-select:none}
+.win{left:3%;top:9%;width:clamp(70px,14vw,150px);aspect-ratio:1;background:linear-gradient(#8fd3ff,#d6f1ff);border:8px solid #fff;border-radius:10px;box-shadow:0 0 0 4px var(--frame);position:absolute}
+.win::after{content:"";position:absolute;inset:0;background:linear-gradient(#fff 0 0) center/6px 100% no-repeat,linear-gradient(#fff 0 0) center/100% 6px no-repeat}
+.clock{right:4%;top:9%}.shelf{right:3%;bottom:30%}.globe{left:3%;bottom:30%}
+#stage{position:relative;z-index:2;height:100%;display:flex;align-items:center;justify-content:center;padding:44px 12px 14px}
+.board{position:relative;width:min(960px,100%);max-height:100%;overflow:auto;background:var(--board);border:12px solid var(--frame);border-radius:18px;box-shadow:0 10px 0 #5e3b17,0 18px 30px rgba(0,0,0,.3);padding:clamp(14px,3vw,30px);color:var(--chalk);text-align:center;animation:pop .35s ease}
+@keyframes pop{from{transform:scale(.94);opacity:0}to{transform:none;opacity:1}}
+h1,h2{margin:.1em 0 .3em;font-weight:800;letter-spacing:.5px;text-shadow:2px 2px 0 rgba(0,0,0,.25)}
+h1{font-size:clamp(26px,5.6vw,54px);line-height:1.05;color:#ffe27a}
+h2{font-size:clamp(22px,4.4vw,40px);color:#ffe27a}
+p{font-size:clamp(16px,2.6vw,24px);margin:.4em 0}
+.mascot{font-size:clamp(46px,9vw,84px);display:inline-block;animation:bob 2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px) rotate(4deg)}}
+.say{display:inline-block;background:#fff;color:var(--ink);border-radius:18px;padding:8px 16px;font-size:clamp(15px,2.4vw,22px);font-weight:700;margin:4px}
+.btn{font:inherit;font-weight:800;font-size:clamp(16px,2.6vw,24px);border:0;border-radius:999px;padding:12px 26px;margin:6px;color:#fff;cursor:pointer;box-shadow:0 6px 0 rgba(0,0,0,.28);transition:transform .08s,box-shadow .08s;min-height:48px}
+.btn:active{transform:translateY(5px);box-shadow:0 1px 0 rgba(0,0,0,.28)}
+.btn:focus-visible{outline:4px solid #fff}
+.o{background:var(--a)}.bl{background:var(--b)}.y{background:var(--c);color:#4a3200}.pk{background:var(--d)}.g{background:var(--ok)}.gr{background:#7a6f66}
+.menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:6px;margin-top:10px}
+.eq{font-size:clamp(30px,7vw,68px);font-weight:800;margin:.2em 0;color:#fff}
+.eq b{color:#ffe27a}
+.items{font-size:clamp(28px,6vw,56px);line-height:1.15;word-break:break-all}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:10px 0}
+.card{background:var(--card);color:var(--ink);border-radius:18px;padding:12px;border:4px dashed var(--c)}
+.card .items{font-size:clamp(24px,4.4vw,40px)}
+.tj{background:var(--card);color:var(--ink);border-radius:16px;padding:12px 16px;margin:10px 0;text-align:left;font-size:clamp(16px,2.6vw,22px);font-weight:700;display:flex;gap:10px;align-items:center}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:800;font-size:clamp(14px,2.4vw,20px);margin-bottom:6px}
+.bar{flex:1;height:16px;border-radius:99px;background:rgba(255,255,255,.25);overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#ffc933,#ff7a3d);border-radius:99px;transition:width .4s}
+.q{font-size:clamp(22px,4.6vw,44px);font-weight:800;margin:.3em 0}
+.ans{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+.ans .btn{margin:0;font-size:clamp(20px,4vw,34px);text-align:left;display:flex;gap:10px;align-items:center}
+.ans .btn span{background:rgba(255,255,255,.35);border-radius:50%;width:1.6em;height:1.6em;display:grid;place-items:center;flex:none}
+.ans .btn.right{background:var(--ok);animation:jump .5s}.ans .btn.wrong{background:var(--no);animation:shake .4s}
+@keyframes jump{50%{transform:scale(1.07)}}@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.fb{position:absolute;inset:0;display:grid;place-items:center;background:rgba(0,0,0,.55);border-radius:6px;z-index:5}
+.fb>div{background:var(--card);color:var(--ink);border-radius:24px;padding:22px 28px;max-width:90%;text-align:center;animation:pop .3s}
+.fb h2{color:var(--ok)}.fb.bad h2{color:var(--no)}
+.score{font-size:clamp(60px,16vw,140px);font-weight:800;color:#ffe27a;line-height:1}
+.stars{font-size:clamp(30px,7vw,60px)}
+.conf{position:absolute;top:-20px;font-size:26px;animation:fall 2.4s linear forwards;z-index:6;pointer-events:none}
+@keyframes fall{to{transform:translateY(105vh) rotate(360deg)}}
+.reveal{cursor:pointer;font:inherit}
+@media (max-width:560px){.ans{grid-template-columns:1fr}.deco{display:none}.win{display:none}}
+</style>
+</head>
+<body>
+<div id="room">
+  <div class="flags"></div>
+  <div class="win"></div>
+  <div class="deco clock">🕒</div><div class="deco shelf">📚🪴</div><div class="deco globe">🌍🎒</div>
+  <div id="stage"><div class="board" id="board"></div></div>
+</div>
+<script>
+var Q=[
+["5 + 3 = ?",["6","7","8","9"],2],
+["12 + 7 = ?",["17","19","20","21"],1],
+["9 − 4 = ?",["3","4","5","6"],2],
+["15 − 8 = ?",["5","7","8","9"],1],
+["Ani punya 6 apel. Ibu memberi 4 apel lagi. Berapa apel Ani sekarang? 🍎",["8","9","6","10"],3],
+["Budi punya 10 pensil. Ada 3 pensil yang hilang. Berapa sisa pensil Budi? ✏️",["5","7","8","6"],1],
+["24 + 15 = ?",["39","38","40","41"],0],
+["30 − 12 = ?",["16","20","19","18"],3],
+["Ada 8 bola merah dan 7 bola biru. Berapa jumlah semua bola? ⚽",["13","15","14","16"],1],
+["Dina punya 20 permen. Dina memakan 9 permen. Berapa sisa permen Dina? 🍬",["9","10","11","12"],2]
+];
+var B=document.getElementById("board"),qi=0,score=0,locked=false,mode="";
+var $=function(h){B.innerHTML=h;B.scrollTop=0};
+function rep(e,n){return new Array(n+1).join(e)}
+function nav(back,next,nl){return '<div>'+(back?'<button class="btn gr" onclick="'+back+'">← KEMBALI</button>':'')+(next?'<button class="btn o" onclick="'+next+'">'+(nl||'LANJUT →')+'</button>':'')+'</div>'}
+function cover(){$('<div class="mascot">🧒</div><h1>BELAJAR PENJUMLAHAN<br>DAN PENGURANGAN</h1><p>Matematika SD • Ayo belajar sambil bermain!</p><div class="items">🍎✏️⚽🍬📕</div><button class="btn o" onclick="menu()">▶ MULAI</button>')}
+function menu(){$('<div class="mascot">👧</div><h2>MENU UTAMA</h2><div class="say">Halo! Mau belajar apa hari ini?</div><div class="menu"><button class="btn g" onclick="tujuan()">🎯 TUJUAN PEMBELAJARAN</button><button class="btn o" onclick="m1()">📖 MATERI</button><button class="btn y" onclick="startQuiz()">⭐ KUIS</button><button class="btn bl" onclick="cover()">← KEMBALI</button></div>')}
+function tujuan(){$('<h2>🎯 TUJUAN PEMBELAJARAN</h2><div class="tj">⭐ Memahami arti penjumlahan dan pengurangan</div><div class="tj">⭐ Menghitung dengan benda di sekitar</div><div class="tj">⭐ Menyelesaikan soal cerita sederhana</div>'+nav("menu()"))}
+function m1(){$('<h2>APA ITU PENJUMLAHAN? ➕</h2><div class="items">'+rep("🍎",3)+' ➕ '+rep("🍏",2)+'</div><div class="eq">3 + 2 = <b>5</b></div><p>Penjumlahan artinya menggabungkan.<br>Gabungkan, lalu hitung semuanya!</p>'+nav("menu()","m2()"))}
+function m2(){$('<h2>CONTOH PENJUMLAHAN</h2><div class="cards"><div class="card"><div class="items">'+rep("✏️",4)+' ➕ '+rep("🖍️",3)+'</div><div class="eq" style="color:var(--ink)">4 + 3 = <b>7</b></div></div><div class="card"><div class="items">'+rep("⚽",5)+' ➕ '+rep("🏀",4)+'</div><div class="eq" style="color:var(--ink)">5 + 4 = <b>9</b></div></div></div>'+nav("m1()","m3()"))}
+function m3(){$('<h2>APA ITU PENGURANGAN? ➖</h2><div class="items">🍬🍬🍬<span style="opacity:.3;filter:grayscale(1)">🍬🍬</span></div><div class="eq">5 − 2 = <b>3</b></div><p>Pengurangan artinya mengambil sebagian.<br>Ambil sebagian, lalu hitung sisanya!</p>'+nav("m2()","m4()"))}
+function m4(){$('<h2>CONTOH PENGURANGAN</h2><div class="cards"><div class="card"><div class="items">'+rep("🍎",5)+'<span style="opacity:.3;filter:grayscale(1)">'+rep("🍎",3)+'</span></div><div class="eq" style="color:var(--ink)">8 − 3 = <b>5</b></div></div><div class="card"><div class="items">'+rep("✏️",6)+'<span style="opacity:.3;filter:grayscale(1)">'+rep("✏️",4)+'</span></div><div class="eq" style="color:var(--ink)">10 − 4 = <b>6</b></div></div></div>'+nav("m3()","m5()"))}
+function m5(){var L=[["2 + 6","8"],["9 − 5","4"],["4 + 4","8"]],h='<h2>LATIHAN SOAL ✍️</h2><p>Pencet kartu untuk melihat jawabannya!</p><div class="cards">';L.forEach(function(x,i){h+='<button class="card reveal" id="r'+i+'" onclick="this.innerHTML=\'<div class=eq style=color:var(--ink)>'+x[0]+' = <b>'+x[1]+'</b> ✅</div>\'"><div class="eq" style="color:var(--ink)">'+x[0]+' = ❓</div></button>'});$(h+'</div>'+nav("m4()","startQuiz()","KUIS →"))}
+function startQuiz(){qi=0;score=0;showQ()}
+function showQ(){locked=false;var q=Q[qi],l="ABCD",h='<div class="top"><span>SOAL '+(qi+1)+' DARI 10</span><div class="bar"><i style="width:'+(qi/10*100)+'%"></i></div><span>⭐ '+score+'</span></div><div class="q">'+q[0]+'</div><div class="ans">';q[1].forEach(function(a,i){h+='<button class="btn '+["bl","o","pk","g"][i]+'" onclick="pick(this,'+i+')"><span>'+l[i]+'</span>'+a+'</button>'});$(h+'</div>')}
+function pick(el,i){if(locked)return;locked=true;var q=Q[qi],ok=i===q[2],bs=B.querySelectorAll(".ans .btn");el.classList.add(ok?"right":"wrong");if(!ok)bs[q[2]].classList.add("right");if(ok){score++;confetti(18)}
+setTimeout(function(){var d=document.createElement("div");d.className="fb"+(ok?"":" bad");d.innerHTML='<div><div class="mascot">'+(ok?"🥳":"🤗")+'</div><h2>'+(ok?"JAWABANMU BENAR! HEBAT!":"AYO COBA LAGI, KAMU PASTI BISA!")+'</h2>'+(ok?"":'<p>Jawaban yang benar: <b>'+q[1][q[2]]+'</b></p>')+'<button class="btn '+(ok?"g":"o")+'" onclick="nextQ()">'+(ok?"LANJUT →":"↻ LANJUT")+'</button></div>';B.appendChild(d)},650)}
+function nextQ(){qi++;if(qi>=10)result();else showQ()}
+function result(){var s=score>=9?"🏆 Luar biasa!":score>=7?"🌟 Hebat sekali!":score>=5?"👍 Bagus, terus berlatih!":"💪 Ayo belajar lagi, pasti bisa!";if(score>=7)confetti(40);$('<h2>SKOR KAMU</h2><div class="score">'+score+' / 10</div><div class="stars">'+rep("⭐",Math.round(score/2))+'</div><p>'+s+'</p><div><button class="btn y" onclick="startQuiz()">↻ ULANGI KUIS</button><button class="btn o" onclick="menu()">⌂ KEMBALI KE MENU</button></div><div><button class="btn g" onclick="end()">SELESAI →</button></div>')}
+function end(){confetti(30);$('<div class="mascot">👋</div><h1>TERIMA KASIH<br>DAN SEMANGAT!</h1><p>Terus semangat belajar.<br>Setiap hari kamu makin pintar! 🌈</p><button class="btn o" onclick="menu()">⌂ KEMBALI KE MENU</button>')}
+function confetti(n){var e=["🎉","⭐","✨","🎈","🍬"];for(var i=0;i<n;i++){var c=document.createElement("div");c.className="conf";c.textContent=e[i%e.length];c.style.left=Math.random()*100+"%";c.style.animationDelay=Math.random()*.6+"s";document.getElementById("room").appendChild(c);setTimeout(function(x){x.remove()}.bind(null,c),3200)}}
+cover();
+</script>
+</body>
+</html>
